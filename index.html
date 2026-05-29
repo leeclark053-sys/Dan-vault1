@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Dan Vault</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0c1017">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top">
+  <div class="brand"><div class="logo">DV</div><div><h1>The Dan Vault</h1><div class="sub">Letters • Episodes • Medications • Timeline • Evidence</div></div></div>
+  <button class="primary" onclick="exportData()">Backup</button>
+ </div>
+ <nav>
+  <button class="tab" data-tab="home">Front Page</button>
+  <button class="tab" data-tab="letters">Letters</button>
+  <button class="tab" data-tab="episodes">Episodes</button>
+  <button class="tab" data-tab="continuous">Continuous Doc</button>
+  <button class="tab" data-tab="add">Add Letter</button>
+  <button class="tab" data-tab="contacts">Emergency Contacts</button>
+  <button class="tab" data-tab="search">Search</button>
+ </nav>
+</div></header>
+<main class="wrap">
+<section id="home" class="screen">
+ <div id="homeStats"></div>
+ <div class="grid">
+  <div class="card span8 alert"><h2>Front page safety contacts</h2><p class="muted">Add Lisa, crisis team, CMHT, GP, 111 and any local numbers. Phone numbers stay on this device.</p><div id="frontContacts" class="list"></div></div>
+  <div class="card span4"><h2>What this app does</h2><p>Stores Dan’s letters in date order, pulls out hypomanic/mixed-state terms, shows an episode timeline, and lets you add future letters.</p><p class="small">Private/offline-style: data is stored in your browser/local device. Use Backup before clearing Safari/browser data.</p></div>
+ </div>
+</section>
+<section id="letters" class="screen hidden"><div class="grid"><div class="card span12"><h2>Letters in date order</h2><div id="lettersList" class="list"></div></div><div id="letterViewer" class="span12 hidden"></div></div></section>
+<section id="episodes" class="screen hidden"><div class="grid"><div class="card span6"><h2>Preloaded episode timeline from Dan’s letters</h2><div id="episodesList" class="list"></div></div><div class="card span6"><h2>Automatic symptom extraction</h2><p class="muted">Keyword-based, not a diagnosis. It highlights terms worth reviewing before appointments.</p><div id="symptomExtraction" class="list"></div></div></div></section>
+<section id="continuous" class="screen hidden"><div class="card"><h2>Continuous document view</h2><p class="muted">All letters merged in date order.</p><div id="continuousDoc" class="textdoc"></div></div></section>
+<section id="add" class="screen hidden"><div class="grid">
+ <div class="card span6"><h2>Add a future letter</h2><label>Letter title<input id="newTitle" placeholder="e.g. Review 04 June 2026"></label><label>Date<input id="newDate" type="date"></label><label>Short summary<input id="newSummary" placeholder="Optional short summary"></label><label>Paste letter text<textarea id="newText" placeholder="Paste the clinic letter text here..."></textarea></label><button class="primary" onclick="addLetterFromForm()">Add to The Dan Vault</button></div>
+ <div class="card span6"><h2>Upload text file</h2><p class="muted">This fully offline version can read .txt/.md directly. For Word/PDF/photos, paste the text into the box on the left.</p><label>Date for uploaded file<input id="uploadDate" type="date"></label><input id="fileUpload" type="file" multiple accept=".txt,.md,.csv,.json"><hr><h3>Import backup</h3><input type="file" accept=".json" onchange="importData(event)"></div>
+ </div></section>
+<section id="contacts" class="screen hidden"><div class="card"><div class="row"><h2 style="flex:1">Emergency contacts</h2><button onclick="addContact()">Add contact</button></div><div id="contactsList" class="list"></div></div></section>
+<section id="search" class="screen hidden"><div class="card"><h2>Search The Dan Vault</h2><input id="q" placeholder="Search hypomania, lithium, phenelzine, sleep, suicidal, mixed..."><div id="searchResults" class="list"></div></div></section>
+<div class="footer">The Dan Vault is a personal record tool, not a medical device. Use urgent services if safety changes.</div>
+</main>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
